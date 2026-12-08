@@ -1,220 +1,278 @@
-# 🏏 Cricket Auction Management System
+# Cricket Tournament Auction Management System
 
-A production-quality, local Cricket Auction Management System built with a modern full-stack TypeScript monorepo.
+A full-stack web application designed to manage cricket tournament player auctions, teams, players, bidding, squad allocation, and live projector displays.
 
----
+## Table of Contents
 
-## Tech Stack
+- [Overview](#overview)
+- [Features](#features)
+- [Auction Rules](#auction-rules)
+- [Technology Stack](#technology-stack)
+- [Application Architecture](#application-architecture)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Environment Variables](#environment-variables)
+- [Running the Application](#running-the-application)
+- [Future Improvements](#future-improvements)
+- [License](#license)
 
-| Layer | Technology |
-|-------|-----------|
-| **Frontend** | React 18, Vite, TypeScript, Tailwind CSS, React Router v6 |
-| **UI** | Lucide React, Custom design system |
-| **HTTP Client** | Axios |
-| **Realtime** | Socket.IO (client) |
-| **Backend** | Node.js, Express, TypeScript |
-| **Database** | MongoDB 7 (replica set – enables transactions) |
-| **ODM** | Mongoose |
-| **Realtime** | Socket.IO (server) |
-| **Image Processing** | Sharp |
-| **Validation** | Zod |
-| **Logging** | Winston |
-| **Dev tooling** | npm workspaces, tsx, concurrently, Docker Compose |
+## Overview
 
----
+The Cricket Tournament Auction Management System simplifies the process of conducting cricket player auctions.
+
+Administrators can manage players and teams, assign icon players, conduct live auctions, track team budgets, manage squads, and display real-time auction announcements on a projector.
+
+The application provides a centralized platform for managing the complete auction workflow.
+
+## Features
+
+### 1. Dashboard
+- Overview of auction activities.
+- Total teams and player statistics.
+- Auction progress tracking.
+- Team purse and squad summaries.
+- Quick access to management modules.
+
+### 2. Player Management
+- Add, edit, view, and delete players.
+- Unique player serial numbers.
+- Individual player photo uploads.
+- Player role management:
+  - Batter
+  - Bowler
+  - All-rounder
+- Batting style selection.
+- Bowling style selection.
+- Player location and contact information.
+- Search and filter players.
+
+### 3. Team Management
+- Create, edit, and manage teams.
+- Team logo uploads.
+- Team contact information.
+- Team purse management.
+- Team squad management.
+- Icon player assignment.
+- Squad size tracking.
+
+### 4. Live Auction Management
+- Search available players by serial number.
+- Select players for auction.
+- Manual final bid entry.
+- Confirm player sales.
+- Select winning teams.
+- Automatic team balance validation.
+- Minimum balance reservation for remaining squad slots.
+- SOLD and UNSOLD announcements.
+- Undo last sale.
+- Reset auction.
+- Auction history tracking.
+
+### 5. Team Squad Management
+- View signed players for each team.
+- Icon player displayed first.
+- Player photos and names.
+- Player contact information in admin view.
+- Squad size tracking.
+- Download team squad as PNG.
+
+### 6. Projector Display
+- Dedicated live auction display.
+- Player introduction screen.
+- SOLD announcement screen.
+- UNSOLD announcement screen.
+- Auction loading screen.
+- Thank You screen.
+- All Teams Signed Players display.
+- Real-time auction updates.
+- Stadium-themed visual presentation.
+- Cinematic animations and transitions.
+
+### 7. Auction Configuration
+- Configurable team auction purse.
+- Maximum squad size configuration.
+- Player base price configuration.
+- Bidding increment configuration.
+- Team balance validation.
+- Minimum reserve balance calculation.
+
+### 8. Player Signing Card
+- Generate official player signing cards.
+- High-resolution PNG export.
+- Player and winning team information.
+- Final auction points display.
+- Downloadable signing announcements.
+
+## Auction Rules
+
+The system follows these auction rules:
+
+| Configuration | Value |
+|---|---:|
+| Total teams | 8 |
+| Total players | 88 |
+| Icon players | 8 |
+| Auction players | 80 |
+| Auction purse per team | 30,000 points |
+| Maximum squad size | 11 players |
+| Icon players per team | 1 |
+| Maximum auction purchases | 10 |
+| Base price per player | 1,000 points |
+
+### Bidding Increment Rules
+
+| Current bid | Increment |
+|---|---:|
+| 1,000–1,999 | +100 points |
+| 2,000–2,999 | +200 points |
+| 3,000 and above | +500 points |
+
+### Team Balance Rules
+
+- Every team starts with 30,000 points.
+- Each team has one pre-assigned Icon Player.
+- Icon Players count towards the 11-player squad limit but do not consume the auction purse.
+- Teams can purchase a maximum of 10 auction players.
+- A minimum of 1,000 points must be reserved for every remaining auction slot.
+- Teams cannot exceed their available balance or maximum permitted bid.
+
+## Technology Stack
+
+The project uses a full-stack architecture.
+
+Update this section to reflect the exact dependencies installed in the project.
+
+- **Frontend:** React, TypeScript, Tailwind CSS, Vite
+- **Backend:** Node.js, Express.js, TypeScript
+- **Database:** MongoDB
+- **Real-time Communication:** Socket.IO
+- **Image Processing:** Sharp
+- **Version Control:** Git and GitHub
+
+## Application Architecture
+
+The application consists of the following major components:
+
+- **Frontend:** Admin dashboard, player and team management, live auction controls, and projector display.
+- **Backend:** REST APIs, auction business logic, authentication, validation, and transaction management.
+- **Database:** Stores player records, team details, auction transactions, and application settings.
+- **Real-time Communication:** Synchronizes auction updates between the admin dashboard and projector display.
 
 ## Project Structure
 
-```
-cricket-auction-system/
-├── client/                   # React/Vite frontend
+The project follows a client-server architecture.
+
+```text
+cricket-tournament-auction-management-system/
+│
+├── client/
+│   ├── public/
 │   ├── src/
-│   │   ├── components/       # Reusable UI components
-│   │   │   └── ui/           # Base design-system components
-│   │   ├── layouts/          # AdminLayout, ProjectorLayout
-│   │   ├── lib/              # axios instance, socket helper
-│   │   ├── pages/            # One file per route
-│   │   ├── styles/           # globals.css (Tailwind + design tokens)
-│   │   └── types/            # Shared TypeScript interfaces
-│   ├── index.html
-│   ├── vite.config.ts
-│   ├── tailwind.config.js
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   └── assets/
 │   └── package.json
 │
-├── server/                   # Express API + Socket.IO
+├── server/
 │   ├── src/
-│   │   ├── config/           # env, database, logger, socket
-│   │   ├── middlewares/      # errorHandler, notFound, validate
-│   │   ├── routes/           # health, players, teams, auction, settings
-│   │   └── utils/            # AppError, response helpers
-│   ├── tsconfig.json
+│   │   ├── controllers/
+│   │   ├── routes/
+│   │   ├── models/
+│   │   ├── services/
+│   │   ├── middleware/
+│   │   └── config/
 │   └── package.json
 │
-├── storage/                  # Uploaded images (gitignored)
-│   ├── players/
-│   ├── teams/
-│   └── posters/
-│
-├── docs/                     # Architecture notes
-├── scripts/                  # Docker init scripts
-├── docker-compose.yml        # MongoDB replica set
-└── package.json              # npm workspace root
+├── docs/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
----
+*Note: This is an illustrative structure. Adjust it to match the actual repository.*
 
-## Prerequisites
+## Installation and Setup
 
-- **Node.js** ≥ 20
-- **npm** ≥ 10
-- **Docker Desktop** (for MongoDB)
+### Prerequisites
 
----
+Make sure you have installed:
 
-## Quick Start
+- Node.js
+- npm
+- MongoDB
+- Git
 
-### 1. Clone & install
+### 1. Clone the Repository
 
 ```bash
-git clone <repo-url>
-cd cricket-auction-system
+git clone https://github.com/YOUR_USERNAME/cricket-tournament-auction-management-system.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd cricket-tournament-auction-management-system
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
 ```
 
-### 2. Start MongoDB (Docker)
+If the project uses separate client and server dependencies, install them according to their respective package configurations.
+
+### 4. Configure Environment Variables
+
+Create environment files based on the provided `.env.example`.
+
+Configure the required database connection, server port, authentication secrets, and other application settings.
+
+### 5. Start MongoDB
+
+Make sure your MongoDB service is running before starting the backend.
+
+### 6. Start the Application
+
+Use the development scripts defined in the root and individual package.json files.
 
 ```bash
-docker compose up -d
-```
-
-This starts a **single-node MongoDB 7 replica set** (`rs0`) on port `27017`.  
-Transactions are supported because of the replica set.
-
-> **First time only** – wait ~10 seconds for the replica set to initialize before starting the server.
-
-### 3. Configure environment
-
-```bash
-# Backend
-cp server/.env.example server/.env
-# Frontend (optional – defaults work with Vite proxy)
-cp client/.env.example client/.env
-```
-
-Edit `server/.env` and update `JWT_SECRET` with a long random string.
-
-### 4. Start development servers
-
-```bash
-# Start both frontend and backend in one terminal
 npm run dev
 ```
 
-| Service | URL |
-|---------|-----|
-| Frontend | http://localhost:5173 |
-| Backend API | http://localhost:5000 |
-| Health check | http://localhost:5000/api/health |
-| Projector view | http://localhost:5173/auction/display |
+*The exact startup commands may vary depending on the project configuration.*
 
----
+## Environment Variables
 
-## Available Routes
-
-### Frontend
-
-| Path | Description |
-|------|-------------|
-| `/login` | Authentication page |
-| `/dashboard` | Admin overview |
-| `/players` | Player management |
-| `/teams` | Team management |
-| `/auction` | Auction control panel |
-| `/auction/display` | **Projector fullscreen view** (16:9, no nav) |
-| `/auction/history` | Past auction results |
-| `/settings` | System configuration |
-
-### API (Backend)
-
-| Endpoint | Description |
-|----------|-------------|
-| `GET /api/health` | Health check + DB status |
-| `GET /api/dashboard/stats` | Aggregated player, team, and purse metrics |
-| `GET /api/players` | List all players with populated team reference |
-| `GET /api/teams` | List all teams with computed spent/remaining purse |
-| `GET /api/auction/status` | Current auction status (`idle` until Phase 3) |
-| `GET /api/settings` | Tournament name and logo configuration |
-
-### UI Preview Mode (Optional)
-
-By default (`VITE_DATA_SOURCE=api`), the admin dashboard reads live data from the backend API.  
-To preview the Stadium Premium dashboard UI with 8 sample teams and 24 sample players before adding real records, set in `client/.env`:
+Example environment configuration:
 
 ```env
-VITE_DATA_SOURCE=preview
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://localhost:27017/cricket_auction
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
 ```
 
-Preview data is strictly isolated in `client/src/preview/`, lazy-loaded only when enabled, and displays a persistent **Preview mode** banner so it is never confused with real application data.
+Never commit actual passwords, authentication secrets, or production credentials to GitHub.
 
----
+## Future Improvements
 
-## Individual commands
+Potential future enhancements include:
 
-```bash
-# Frontend only
-npm run dev --workspace=client
+- Advanced auction analytics.
+- Detailed player performance reports.
+- Multiple tournament support.
+- Exportable auction reports.
+- Improved auction statistics and insights.
+- Enhanced team and player reporting.
 
-# Backend only
-npm run dev --workspace=server
+## License
 
-# Production build
-npm run build
+This project is currently under development.
 
-# Stop MongoDB
-docker compose down
-
-# Destroy MongoDB data
-docker compose down -v
-```
-
----
-
-## Design System
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| `background` | `#080D18` | App background |
-| `bg-secondary` | `#101827` | Sidebar, panels |
-| `bg-card` | `#162235` | Cards |
-| `gold` | `#F5B942` | Primary accent |
-| `muted` | `#94A3B8` | Secondary text |
-| `success` | `#22C55E` | Sold / positive |
-| `danger` | `#EF4444` | Unsold / negative |
-
-Component classes defined in `globals.css`:
-- `.btn-primary`, `.btn-secondary`, `.btn-danger`, `.btn-ghost`
-- `.card`, `.card-sm`
-- `.input`, `.label`
-- `.badge`, `.badge-gold`, `.badge-success`, `.badge-danger`
-- `.page-title`, `.section-title`
-- `.text-gradient-gold`, `.glow-gold`
-
----
-
-## Development Phases
-
-| Phase | Status | Scope |
-|-------|--------|-------|
-| **Phase 1** | ✅ Complete | Foundation, structure, design system, routing |
-| **Phase 2** | ✅ Current | Admin Dashboard UI (Stadium Premium), read APIs, team cards, searchable/filterable player table |
-| **Phase 3** | 🔜 Next | Player & Team CRUD, image uploads, live auction engine & Socket.IO events |
-| **Phase 4** | 🔜 Planned | History, reports, projector animations |
-
----
-
-## Notes
-
-- The `/auction/display` route renders inside `ProjectorLayout` — a clean fullscreen layout with no admin navigation, intended for a 16:9 projector.
-- File uploads are stored in `storage/` and served statically from `/storage`. They are excluded from git.
-- MongoDB transactions require the replica set; `docker-compose.yml` sets this up automatically.
-- Environment variables are validated at startup with Zod — a misconfigured `.env` will exit the process with a clear error.
+A suitable open-source or proprietary license can be selected before public distribution.
