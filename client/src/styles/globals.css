@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-bg-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/40 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold/70;
+  }
+}
+
+@layer components {
+  /* ── Button variants ──────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-background
+           font-semibold text-sm transition-all duration-200
+           hover:bg-gold-light active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gold/30
+           text-gold font-semibold text-sm transition-all duration-200
+           hover:bg-gold/10 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-danger text-white
+           font-semibold text-sm transition-all duration-200
+           hover:bg-red-600 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-muted
+           font-medium text-sm transition-all duration-200
+           hover:bg-bg-secondary hover:text-white active:scale-95;
+  }
+
+  /* ── Card ─────────────────────────────────────── */
+  .card {
+    @apply bg-bg-card border border-white/5 rounded-xl p-6;
+  }
+
+  .card-sm {
+    @apply bg-bg-card border border-white/5 rounded-lg p-4;
+  }
+
+  /* ── Form inputs ──────────────────────────────── */
+  .input {
+    @apply w-full px-3 py-2 rounded-lg bg-bg-secondary border border-white/10
+           text-white placeholder:text-muted text-sm
+           focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold/50
+           transition-colors duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-muted mb-1;
+  }
+
+  /* ── Badge ────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold/15 text-gold border border-gold/25;
+  }
+
+  .badge-success {
+    @apply badge bg-success/15 text-success border border-success/25;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger/15 text-danger border border-danger/25;
+  }
+
+  .badge-muted {
+    @apply badge bg-white/5 text-muted border border-white/10;
+  }
+
+  /* ── Divider ──────────────────────────────────── */
+  .divider {
+    @apply border-t border-white/5 my-4;
+  }
+
+  /* ── Page heading ─────────────────────────────── */
+  .page-title {
+    @apply font-display text-2xl font-bold text-white tracking-wide;
+  }
+
+  .section-title {
+    @apply font-display text-lg font-semibold text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(245, 185, 66, 0.3);
+  }
+
+  .border-gold-subtle {
+    border-color: rgba(245, 185, 66, 0.2);
+  }
+}

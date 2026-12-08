@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.production
+*.log
+.DS_Store
+Thumbs.db
+storage/players/*
+storage/teams/*
+storage/posters/*
+!storage/players/.gitkeep
+!storage/teams/.gitkeep
+!storage/posters/.gitkeep
+mongo-data/
+coverage/

@@ -1,0 +1,48 @@
+services:
+  mongo1:
+    image: mongo:7.0
+    container_name: cas_mongo1
+    hostname: mongo1
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data1:/data/db
+      - ./scripts/mongo-init.sh:/docker-entrypoint-initdb.d/mongo-init.sh:ro
+    environment:
+      MONGO_INITDB_DATABASE: cricket_auction
+    command: >
+      mongod
+      --replSet rs0
+      --bind_ip_all
+      --port 27017
+    networks:
+      - cas_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  mongo-init:
+    image: mongo:7.0
+    container_name: cas_mongo_init
+    depends_on:
+      mongo1:
+        condition: service_healthy
+    networks:
+      - cas_net
+    command: >
+      mongosh --host mongo1:27017 --eval
+      "rs.initiate({
+        _id: 'rs0',
+        members: [{ _id: 0, host: 'mongo1:27017', priority: 1 }]
+      })"
+    restart: "no"
+
+volumes:
+  mongo_data1:
+
+networks:
+  cas_net:
+    driver: bridge
